@@ -1,0 +1,84 @@
+<html lang="so">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Waxbarashada — Students</title>
+<style>
+:root{--accent:#0066cc;--muted:#666}
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial;margin:0;color:#222}
+header{background:#f8f9fb;padding:14px 18px;border-bottom:1px solid #eee}
+.container{max-width:1000px;margin:18px auto;padding:0 16px}
+nav{display:flex;gap:10px;align-items:center}
+.nav-links{margin-left:auto}
+a{color:var(--accent);text-decoration:none}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+th{background:#fafafa}
+.form-row{display:flex;gap:8px;flex-wrap:wrap}
+input,select{padding:8px;border-radius:8px;border:1px solid #ddd}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:#fff}
+.card{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<nav>
+<div class="brand">Waxbarashada</div>
+<div class="nav-links">
+<a href="index.html">Home</a> •
+<a href="students.html">Students</a> •
+<a href="teachers.html">Teachers</a> •
+<a href="management.html">Management</a>
+</div>
+</nav>
+</div>
+</header>
+
+
+<main class="container">
+<h2>Liiska Ardayda</h2>
+
+
+<div class="card">
+<h3>Diiwaangelin Arday</h3>
+<form onsubmit="event.preventDefault(); addStudent();">
+<div class="form-row">
+<input id="name" placeholder="Magaca" required />
+<input id="class" placeholder="Fasalka" required />
+<input id="age" placeholder="Da'da" type="number" style="width:100px" required />
+<button class="btn btn-primary" type="submit">Ku dar</button>
+</div>
+</form>
+
+
+<table id="studentsTable">
+<thead><tr><th>#</th><th>Magac</th><th>Fasalka</th><th>Da'da</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Hodan Ali</td><td>5</td><td>11</td></tr>
+<tr><td>2</td><td>Mahad Yusuf</td><td>6</td><td>12</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<script>
+function addStudent(){
+const name = document.getElementById('name').value.trim();
+const cls = document.getElementById('class').value.trim();
+const age = document.getElementById('age').value.trim();
+if(!name || !cls || !age) return alert('Fadlan buuxi dhammaan meelaha.');
+const tb = document.querySelector('#studentsTable tbody');
+const rowCount = tb.children.length + 1;
+const tr = document.createElement('tr');
+tr.innerHTML = `<td>${rowCount}</td><td>${escapeHtml(name)}</td><td>${escapeHtml(cls)}</td><td>${escapeHtml(age)}</td>`;
+tb.appendChild(tr);
+document.getElementById('name').value='';document.getElementById('class').value='';document.getElementById('age').value='';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</main>
+</body>
+</html>
